@@ -34,7 +34,7 @@ I'm building it in small steps, each one tested before it's committed.
 | Icons | react-icons (Lucide, plus Font Awesome for brand logos) |
 | Tests | Playwright end-to-end tests at desktop and phone sizes, ESLint |
 | Hosting | Vercel: every push to `main` deploys the site |
-| AI tools | Claude Pro and Claude Code, with every change reviewed and tested |
+| AI tools | Claude and Claude Code, with every change reviewed and tested |
 
 ## Running locally
 
@@ -88,7 +88,7 @@ src/
 ├── content.js       # all text and links on the page
 ├── index.css        # design tokens (colours, text styles) and shared CSS utilities
 ├── App.jsx          # page layout: background, nav, sections, footer
-├── assets/          # photo, project screenshot and course certificates (WebP)
+├── assets/          # photo, project screenshots and course certificates (WebP)
 ├── components/      # Nav, MobileMenu, Background (grid + cursor spotlight), Modal (shared),
 │                    # ContactForm, Field, GitHubActivity, Badge, TagList, IconBox, SocialLinks,
 │                    # SectionHeading, Footer, ui.js (button styles)

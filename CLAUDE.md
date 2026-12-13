@@ -1,7 +1,8 @@
 # Portfolio site: working rules
 
 My personal portfolio site, for applying to full-stack developer jobs as a recent graduate.
-It links to my projects, starting with Tooth Fairy Dentistry
+It links to my projects: Vendora (live: https://vendora-ph-chi.vercel.app,
+code: https://github.com/Justin-25/E-commerce-FullStack-project) and Tooth Fairy Dentistry
 (live: https://dental-clinic-three-kappa.vercel.app, code: https://github.com/Justin-25/DentalClinic-FullStack-project).
 Keep it small (about 1–2 days of work): content over polish.
 
@@ -16,8 +17,10 @@ Keep it small (about 1–2 days of work): content over polish.
 - **CV (2026-11-16):** "Download CV" serves `public/Justin-Mandia-Resume.pdf`, a public copy of my
   resume WITHOUT my phone number. The full resume (with phone) is in
   `Documents/Cert of Courses/RESUME-JustinMandia.docx/.pdf` and never goes on the site. Keep both in sync.
-- **Currently building card:** my e-commerce repo (https://github.com/Justin-25/E-commerce-FullStack-project),
-  described with its real progress (JWT login with refresh-token rotation, MongoDB Atlas, Redis).
+- **Projects (changed 2026-12-13):** two large project cards, newest first: Vendora (my e-commerce
+  marketplace, finished and live), then Tooth Fairy Dentistry. The dashed "Currently building"
+  card was removed. **Figma deviation:** Figma still shows one featured card plus the dashed card;
+  the code reuses the featured card for both projects. I decided not to update Figma for this.
 - **Look:** Vercel-like black and white (dark), Geist + Geist Mono, grayscale photo, a fixed grid
   background with a spotlight that follows the cursor (static on touch screens and reduced motion).
 - **Design:** Figma file "Portfolio – Web Design": https://www.figma.com/design/VB9xMZZb55hSy7bBScv7f5

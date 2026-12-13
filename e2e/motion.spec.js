@@ -11,8 +11,8 @@ test("nothing on screen at load is hidden; content below fades in when scrolled 
   );
   expect(hiddenOnScreen).toBe(0);
 
-  // the Tooth Fairy card starts below the screen at both sizes
-  const block = page.locator("[data-reveal]").filter({ has: page.getByRole("heading", { name: "Tooth Fairy Dentistry" }) });
+  // the first project card (Vendora) starts below the screen at both sizes
+  const block = page.locator("[data-reveal]").filter({ has: page.getByRole("heading", { name: "Vendora", exact: true }) });
   await expect(block).toHaveClass(/reveal-hidden/);
   await block.scrollIntoViewIfNeeded();
   await expect(block).not.toHaveClass(/reveal-hidden/);

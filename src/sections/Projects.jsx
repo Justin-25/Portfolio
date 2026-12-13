@@ -1,16 +1,16 @@
 import { FaGithub } from "react-icons/fa6";
-import { LuArrowUpRight, LuCheck, LuShoppingBag } from "react-icons/lu";
+import { LuArrowUpRight, LuCheck } from "react-icons/lu";
 import toothFairyHome from "../assets/tooth-fairy-home.webp";
+import vendoraHome from "../assets/vendora-home.webp";
 import Badge from "../components/Badge";
-import IconBox from "../components/IconBox";
 import Reveal from "../components/Reveal";
 import SectionHeading from "../components/SectionHeading";
 import TagList from "../components/TagList";
 import { buttonClass } from "../components/ui";
-import { inProgress, projects, sections } from "../content";
+import { projects, sections } from "../content";
 import Section from "./Section";
 
-const IMAGES = { "tooth-fairy-home": toothFairyHome };
+const IMAGES = { "vendora-home": vendoraHome, "tooth-fairy-home": toothFairyHome };
 const newTab = { target: "_blank", rel: "noreferrer" };
 
 // The project's screenshot inside a simple browser window (Figma "Browser")
@@ -37,7 +37,11 @@ function BrowserFrame({ url, image, alt }) {
   );
 }
 
-function FeaturedProject({ project }) {
+// One project: screenshot, summary, highlights, tech and links (the Figma featured project card,
+// used for every project). The links' labels add the project's name for screen readers, so a list
+// of links reads "Live demo: Vendora" instead of two identical "Live demo" links. The labels start
+// with the visible words, so voice control ("click Live demo") still works.
+function ProjectCard({ project }) {
   return (
     <article className="lift overflow-hidden rounded-2xl border border-border bg-surface lg:flex">
       <div className="flex items-center justify-center border-b border-border bg-surface-raised p-4 lg:w-160 lg:shrink-0 lg:border-r lg:border-b-0 lg:p-8">
@@ -64,11 +68,21 @@ function FeaturedProject({ project }) {
         </ul>
         <TagList items={project.tech} label="Built with" />
         <div className="flex gap-3">
-          <a href={project.liveUrl} {...newTab} className={`${buttonClass("primary")} flex-1 lg:flex-none`}>
+          <a
+            href={project.liveUrl}
+            {...newTab}
+            aria-label={`Live demo: ${project.name}`}
+            className={`${buttonClass("primary")} flex-1 lg:flex-none`}
+          >
             Live demo
             <LuArrowUpRight aria-hidden="true" className="size-4" />
           </a>
-          <a href={project.codeUrl} {...newTab} className={`${buttonClass("secondary")} flex-1 lg:flex-none`}>
+          <a
+            href={project.codeUrl}
+            {...newTab}
+            aria-label={`View code: ${project.name}`}
+            className={`${buttonClass("secondary")} flex-1 lg:flex-none`}
+          >
             <FaGithub aria-hidden="true" className="size-4" />
             View code
           </a>
@@ -78,45 +92,18 @@ function FeaturedProject({ project }) {
   );
 }
 
-// Dashed card for the project I'm building now (Figma "Project card / Currently building")
-function InProgressProject({ project }) {
-  return (
-    <article className="lift flex flex-col gap-4 rounded-2xl border border-dashed border-border-strong bg-bg px-5 py-6 lg:flex-row lg:items-center lg:gap-6 lg:p-8">
-      <div className="flex items-center gap-3 lg:contents">
-        <IconBox icon={LuShoppingBag} size="size-11 lg:size-14" />
-        <p className="eyebrow text-muted lg:hidden">Currently building</p>
-      </div>
-      <div className="min-w-0 flex-1 space-y-2">
-        <p className="eyebrow hidden text-muted lg:block">Currently building</p>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <h3 className="text-heading-m text-primary">{project.name}</h3>
-          <Badge dot>In progress</Badge>
-        </div>
-        <p className="text-body-m text-secondary">{project.description}</p>
-      </div>
-      <a href={project.codeUrl} {...newTab} className={`${buttonClass("secondary")} w-full lg:w-auto`}>
-        <FaGithub aria-hidden="true" className="size-4" />
-        Follow on GitHub
-        <LuArrowUpRight aria-hidden="true" className="size-4" />
-      </a>
-    </article>
-  );
-}
-
 export default function Projects() {
-  const [featured] = projects;
   return (
     <Section id="projects" labelledBy="projects-title">
       <div className="space-y-8 md:space-y-12">
         <Reveal>
           <SectionHeading id="projects-title" {...sections.projects} />
         </Reveal>
-        <Reveal>
-          <FeaturedProject project={featured} />
-        </Reveal>
-        <Reveal>
-          <InProgressProject project={inProgress} />
-        </Reveal>
+        {projects.map((project) => (
+          <Reveal key={project.name}>
+            <ProjectCard project={project} />
+          </Reveal>
+        ))}
       </div>
     </Section>
   );

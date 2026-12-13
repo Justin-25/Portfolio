@@ -93,36 +93,55 @@ test("hero: shows one grayscale photo for this screen size", async ({ page, isMo
   else expect([Math.round(box.width), Math.round(box.height)]).toEqual([398, 478]); // inside a 1px border
 });
 
-test("projects: Tooth Fairy card with its links, and the e-commerce card", async ({ page }) => {
+test("projects: Vendora first, then Tooth Fairy, each a full card with its links", async ({ page }) => {
   const section = page.locator("#projects");
-  const featured = section.getByRole("article").filter({ hasText: "Tooth Fairy Dentistry" });
-  await expect(featured.getByRole("heading", { level: 3, name: "Tooth Fairy Dentistry" })).toBeVisible();
-  await expect(featured.getByText("Featured project")).toBeVisible();
-  await expect(featured.getByRole("listitem").filter({ hasText: "70 Playwright end-to-end tests" })).toBeVisible();
-  await expect(featured.getByRole("list", { name: "Built with" }).getByRole("listitem")).toHaveText([
-    "React", "Node.js", "Express", "MongoDB", "TanStack Query", "Tailwind CSS", "Playwright",
-  ]);
+  await expect(section.getByRole("article")).toHaveCount(2);
+  await expect(section.getByRole("heading", { level: 3 })).toHaveText(["Vendora", "Tooth Fairy Dentistry"]);
+  await expect(section.getByText("Currently building")).toHaveCount(0);
 
-  const live = featured.getByRole("link", { name: "Live demo" });
-  await expect(live).toHaveAttribute("href", "https://dental-clinic-three-kappa.vercel.app");
-  await expect(live).toHaveAttribute("target", "_blank");
-  const code = featured.getByRole("link", { name: "View code" });
-  await expect(code).toHaveAttribute("href", "https://github.com/Justin-25/DentalClinic-FullStack-project");
-  await expect(code).toHaveAttribute("rel", "noreferrer");
+  const cards = [
+    {
+      name: "Vendora",
+      label: "Latest project",
+      highlight: "Over 1,600 automated tests",
+      tech: ["React", "TypeScript", "Express", "PostgreSQL", "Prisma", "Redis", "Tailwind CSS", "Playwright"],
+      live: "https://vendora-ph-chi.vercel.app",
+      code: "https://github.com/Justin-25/E-commerce-FullStack-project",
+    },
+    {
+      name: "Tooth Fairy Dentistry",
+      label: "Previous project",
+      highlight: "70 Playwright end-to-end tests",
+      tech: ["React", "Node.js", "Express", "MongoDB", "TanStack Query", "Tailwind CSS", "Playwright"],
+      live: "https://dental-clinic-three-kappa.vercel.app",
+      code: "https://github.com/Justin-25/DentalClinic-FullStack-project",
+    },
+  ];
+  for (const c of cards) {
+    const card = section
+      .getByRole("article")
+      .filter({ has: page.getByRole("heading", { level: 3, name: c.name, exact: true }) });
+    await expect(card.getByText(c.label, { exact: true })).toBeVisible();
+    await expect(card.getByRole("img")).toHaveAttribute("alt", new RegExp(`^${c.name} home page`));
+    await expect(card.getByRole("listitem").filter({ hasText: c.highlight })).toBeVisible();
+    await expect(card.getByRole("list", { name: "Built with" }).getByRole("listitem")).toHaveText(c.tech);
 
-  const building = section.getByRole("article").filter({ hasText: "Currently building" });
-  await expect(building.getByRole("heading", { level: 3, name: "E-commerce web app" })).toBeVisible();
-  await expect(building.getByText("In progress")).toBeVisible();
-  await expect(building.getByText(/refresh-token rotation, MongoDB Atlas and Redis/)).toBeVisible();
-  await expect(building.getByRole("link", { name: "Follow on GitHub" })).toHaveAttribute(
-    "href",
-    "https://github.com/Justin-25/E-commerce-FullStack-project",
-  );
+    // each link names its project for screen readers, and opens safely in a new tab
+    const live = card.getByRole("link", { name: `Live demo: ${c.name}`, exact: true });
+    await expect(live).toHaveAttribute("href", c.live);
+    const code = card.getByRole("link", { name: `View code: ${c.name}`, exact: true });
+    await expect(code).toHaveAttribute("href", c.code);
+    for (const link of [live, code]) {
+      await expect(link).toHaveAttribute("target", "_blank");
+      await expect(link).toHaveAttribute("rel", "noreferrer");
+    }
+  }
 });
 
 test("about: bio, motto and the five skill groups, including AI tools", async ({ page }) => {
   const section = page.locator("#about");
   await expect(section.getByText(/2025 Computer Science graduate from Malvar/)).toBeVisible();
+  await expect(section.getByText(/My latest project, Vendora, is a multi-vendor marketplace/)).toBeVisible();
   await expect(section.getByText(/open to full-stack and frontend roles/)).toBeVisible();
   await expect(
     section.getByText("I use AI tools like Claude to build faster, and I review and test everything before it ships.", { exact: false }),
@@ -131,11 +150,17 @@ test("about: bio, motto and the five skill groups, including AI tools", async ({
   await expect(section.getByRole("heading", { level: 3 })).toHaveText([
     "Frontend", "Backend", "Databases", "Testing & tools", "AI tools", "Education & courses",
   ]);
+  await expect(section.getByRole("list", { name: "Frontend skills" }).getByRole("listitem").nth(1)).toHaveText(
+    "TypeScript",
+  );
   await expect(section.getByRole("list", { name: "Backend skills" }).getByRole("listitem")).toHaveText([
-    "Node.js", "Express", "REST APIs", "JWT auth",
+    "Node.js", "Express", "Prisma", "REST APIs", "OpenAPI", "JWT auth",
   ]);
+  await expect(section.getByRole("list", { name: "Databases skills" }).getByRole("listitem").first()).toHaveText(
+    "PostgreSQL",
+  );
   await expect(section.getByRole("list", { name: "AI tools skills" }).getByRole("listitem")).toHaveText([
-    "Claude Pro", "Claude Code",
+    "Claude", "Claude Code", "Claude API",
   ]);
 });
 

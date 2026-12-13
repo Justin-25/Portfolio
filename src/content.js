@@ -69,11 +69,28 @@ export const contactForm = {
   },
 };
 
-// The first project is shown as the large featured card.
+// Newest first. Each project is shown as a large card with a screenshot of its live site.
 export const projects = [
   {
+    name: "Vendora",
+    label: "Latest project",
+    description:
+      "A multi-vendor marketplace for the Philippines, with separate sides for shoppers, sellers and admins.",
+    highlights: [
+      "Checkout from several stores at once with GCash, Maya, card or cash on delivery (PayMongo test mode)",
+      "Seller Center, plus separate admin roles for approvals, payouts, refunds and moderation",
+      "Security planned first: two-step sign-in, httpOnly cookies, rate limits and an audit log",
+      "Over 1,600 automated tests; a change goes live only after its tests pass",
+    ],
+    tech: ["React", "TypeScript", "Express", "PostgreSQL", "Prisma", "Redis", "Tailwind CSS", "Playwright"],
+    image: "vendora-home",
+    imageAlt: "Vendora home page: “Great finds from sellers you trust.”",
+    liveUrl: "https://vendora-ph-chi.vercel.app",
+    codeUrl: "https://github.com/Justin-25/E-commerce-FullStack-project",
+  },
+  {
     name: "Tooth Fairy Dentistry",
-    label: "Featured project",
+    label: "Previous project",
     description:
       "A dental clinic booking app with separate portals for patients, doctors and admins.",
     highlights: [
@@ -90,13 +107,6 @@ export const projects = [
   },
 ];
 
-export const inProgress = {
-  name: "E-commerce web app",
-  description:
-    "A full-stack online store with product management, a cart and authentication. So far: JWT login with refresh-token rotation, MongoDB Atlas and Redis.",
-  codeUrl: "https://github.com/Justin-25/E-commerce-FullStack-project",
-};
-
 // Each paragraph's `highlight` phrase is shown in white.
 export const bio = [
   {
@@ -104,8 +114,8 @@ export const bio = [
     highlight: "full-stack developer",
   },
   {
-    text: "My latest project, Tooth Fairy Dentistry, is a clinic booking app with separate portals for patients, doctors and admins, backed by a Node.js, Express and MongoDB API and 70 end-to-end tests.",
-    highlight: "Tooth Fairy Dentistry",
+    text: "My latest project, Vendora, is a multi-vendor marketplace for the Philippines with separate sides for shoppers, sellers and admins, built with React, TypeScript, Express and PostgreSQL and checked by over 1,600 automated tests.",
+    highlight: "Vendora",
   },
   {
     text: "I care about readable code, secure defaults and interfaces that are easy to use. I use AI tools like Claude to build faster, and I review and test everything before it ships. I’m open to full-stack and frontend roles, on-site or remote.",
@@ -118,15 +128,15 @@ export const motto = "Keep learning. Keep growing. Master the basics. Build beyo
 export const skills = [
   {
     group: "Frontend",
-    items: ["React", "React Router", "TanStack Query", "React Hook Form", "Tailwind CSS", "Vite", "JavaScript", "HTML", "CSS"],
+    items: ["React", "TypeScript", "React Router", "TanStack Query", "React Hook Form", "Tailwind CSS", "Vite", "JavaScript", "HTML", "CSS"],
   },
-  { group: "Backend", items: ["Node.js", "Express", "REST APIs", "JWT auth"] },
-  { group: "Databases", items: ["MongoDB", "Mongoose", "PostgreSQL", "MySQL"] },
+  { group: "Backend", items: ["Node.js", "Express", "Prisma", "REST APIs", "OpenAPI", "JWT auth"] },
+  { group: "Databases", items: ["PostgreSQL", "MongoDB", "Mongoose", "Redis", "MySQL"] },
   {
     group: "Testing & tools",
-    items: ["Playwright", "Postman", "Git", "GitHub", "Vercel", "Render", "ESLint", "Figma"],
+    items: ["Playwright", "Vitest", "Postman", "Git", "GitHub", "GitHub Actions", "Vercel", "Render", "ESLint", "Figma"],
   },
-  { group: "AI tools", items: ["Claude Pro", "Claude Code"] },
+  { group: "AI tools", items: ["Claude", "Claude Code", "Claude API"] },
 ];
 
 // Footer: my GitHub contributions for the last 12 months (loaded live, see lib/contributions.js)
