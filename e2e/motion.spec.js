@@ -1,6 +1,6 @@
 import { test, expect } from "./fixtures";
 
-// Task 5: calm motion (CLAUDE.md "Motion"). Runs at desktop and phone sizes.
+// Task 5: calm motion (the project's motion rules). Runs at desktop and phone sizes.
 
 const lift = (locator) => locator.evaluate((el) => new DOMMatrixReadOnly(getComputedStyle(el).transform).m42);
 

@@ -143,15 +143,17 @@ test("about: bio, motto and the four skill groups", async ({ page }) => {
   await expect(section.getByText(/2025 Computer Science graduate from Malvar/)).toBeVisible();
   await expect(section.getByText(/My latest project, Vendora, is a multi-vendor marketplace/)).toBeVisible();
   await expect(section.getByText(/open to full-stack and frontend roles/)).toBeVisible();
+  // the third paragraph word for word, so nothing gets added to it unnoticed
   await expect(
-    section.getByText("interfaces that are easy to use, and I test every change before it ships.", { exact: false }),
+    section.getByText(
+      "I care about readable code, secure defaults and interfaces that are easy to use, and I test every change before it ships. I’m open to full-stack and frontend roles, on-site or remote.",
+      { exact: true },
+    ),
   ).toBeVisible();
   await expect(section.getByText("Keep learning. Keep growing.", { exact: false })).toBeVisible();
   await expect(section.getByRole("heading", { level: 3 })).toHaveText([
     "Frontend", "Backend", "Databases", "Testing & tools", "Education & courses",
   ]);
-  // no AI tools anywhere in the About section (bio or skills)
-  await expect(section.getByText(/AI tools|Claude/)).toHaveCount(0);
   await expect(section.getByRole("list", { name: "Frontend skills" }).getByRole("listitem").nth(1)).toHaveText(
     "TypeScript",
   );

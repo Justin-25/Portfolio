@@ -34,7 +34,6 @@ I'm building it in small steps, each one tested before it's committed.
 | Icons | react-icons (Lucide, plus Font Awesome for brand logos) |
 | Tests | Playwright end-to-end tests at desktop and phone sizes, ESLint |
 | Hosting | Vercel: every push to `main` deploys the site |
-| AI tools | Claude and Claude Code, with every change reviewed and tested |
 
 ## Running locally
 

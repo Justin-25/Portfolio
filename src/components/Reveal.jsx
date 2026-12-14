@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-// Fades its content in with a 16px rise the first time it scrolls into view (CLAUDE.md "Motion").
+// Fades its content in with a 16px rise the first time it scrolls into view (the project's motion rules).
 // - Only content that starts below the screen is hidden, and only by JavaScript, so nothing that
 //   is already visible ever waits on an animation (and without JavaScript nothing is hidden).
 // - With "reduce motion", nothing is hidden or moved.
