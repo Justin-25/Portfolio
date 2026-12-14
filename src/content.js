@@ -118,7 +118,7 @@ export const bio = [
     highlight: "Vendora",
   },
   {
-    text: "I care about readable code, secure defaults and interfaces that are easy to use. I use AI tools like Claude to build faster, and I review and test everything before it ships. I’m open to full-stack and frontend roles, on-site or remote.",
+    text: "I care about readable code, secure defaults and interfaces that are easy to use, and I test every change before it ships. I’m open to full-stack and frontend roles, on-site or remote.",
     highlight: "open to full-stack and frontend roles",
   },
 ];
@@ -136,7 +136,6 @@ export const skills = [
     group: "Testing & tools",
     items: ["Playwright", "Vitest", "Postman", "Git", "GitHub", "GitHub Actions", "Vercel", "Render", "ESLint", "Figma"],
   },
-  { group: "AI tools", items: ["Claude", "Claude Code", "Claude API"] },
 ];
 
 // Footer: my GitHub contributions for the last 12 months (loaded live, see lib/contributions.js)

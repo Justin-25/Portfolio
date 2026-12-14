@@ -138,18 +138,20 @@ test("projects: Vendora first, then Tooth Fairy, each a full card with its links
   }
 });
 
-test("about: bio, motto and the five skill groups, including AI tools", async ({ page }) => {
+test("about: bio, motto and the four skill groups", async ({ page }) => {
   const section = page.locator("#about");
   await expect(section.getByText(/2025 Computer Science graduate from Malvar/)).toBeVisible();
   await expect(section.getByText(/My latest project, Vendora, is a multi-vendor marketplace/)).toBeVisible();
   await expect(section.getByText(/open to full-stack and frontend roles/)).toBeVisible();
   await expect(
-    section.getByText("I use AI tools like Claude to build faster, and I review and test everything before it ships.", { exact: false }),
+    section.getByText("interfaces that are easy to use, and I test every change before it ships.", { exact: false }),
   ).toBeVisible();
   await expect(section.getByText("Keep learning. Keep growing.", { exact: false })).toBeVisible();
   await expect(section.getByRole("heading", { level: 3 })).toHaveText([
-    "Frontend", "Backend", "Databases", "Testing & tools", "AI tools", "Education & courses",
+    "Frontend", "Backend", "Databases", "Testing & tools", "Education & courses",
   ]);
+  // no AI tools anywhere in the About section (bio or skills)
+  await expect(section.getByText(/AI tools|Claude/)).toHaveCount(0);
   await expect(section.getByRole("list", { name: "Frontend skills" }).getByRole("listitem").nth(1)).toHaveText(
     "TypeScript",
   );
@@ -159,9 +161,6 @@ test("about: bio, motto and the five skill groups, including AI tools", async ({
   await expect(section.getByRole("list", { name: "Databases skills" }).getByRole("listitem").first()).toHaveText(
     "PostgreSQL",
   );
-  await expect(section.getByRole("list", { name: "AI tools skills" }).getByRole("listitem")).toHaveText([
-    "Claude", "Claude Code", "Claude API",
-  ]);
 });
 
 test("education: two Udemy courses with a 'View certificate' button, then the degree", async ({ page }) => {
